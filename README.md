@@ -65,12 +65,12 @@ The code is split into four stages, each one importable by the next:
 
 **Perspective correction that checks its own work.** Otsu thresholding finds the dark LCD. LCD corners are rounded, so instead of trusting the corner points I fit a straight line to each edge (Huber loss) and intersect them for sharp corners. Five geometry checks (side ratios, tilt, area, fill, distance from the border) reject a bad quadrilateral before it gets warped. I used a homography rather than a rotation or affine transform, because a photo taken at an angle turns the rectangle into a trapezoid and an affine transform can't undo that.
 
-![Digits cut out of one LCD](docs/digit_segmentation.png)
+![Digits cut out of one LCD](digit_segmentation.png)
 *One corrected LCD and the seven digits segmented from it, in reading order.*
 
 **A digit reader that never saw a real digit.** The validation LCDs only had 21 digits and not a single 0, which isn't enough to train on. So I generated 3,000 synthetic seven-segment digits with random size, rotation, shear, contrast, lighting, noise and blur, modelled on measurements of the real crops. No flips, because a mirrored 2 turns into a 5. Training and inference import the same preprocessing function so they can't drift apart, and the saved model stores its input size so it can never be fed something it wasn't trained on.
 
-![Thermometer with the fluid top and scale anchors marked](docs/thermometer_reading.png)
+![Thermometer with the fluid top and scale anchors marked](thermometer_reading.png)
 *Thermometer reading: the red line is the detected fluid top, the green boxes are printed numbers used to anchor the scale.*
 
 **Reading an analogue thermometer with geometry.** The coloured fluid stands out in the HSV saturation channel, so a row-by-row profile finds where the column ends. The tick marks give the scale (17.5 pixels per °C on the validation image), a second classifier reads the printed numbers to anchor it, and the temperature is interpolated between the ticks above and below the fluid top. Result: 17.8 °C, reported as 18 °C.
