@@ -9,7 +9,7 @@ Give it a photo of a blood pressure monitor or a wall thermometer and it writes 
 
 Built for COMP3007 Machine Perception at Curtin University. It pairs a fine-tuned YOLOv8n detector with classical computer vision I wrote myself: Otsu thresholding, homography, Hough lines, projection profiles and a HOG + SVM digit reader.
 
-![Photos of the monitor and thermometer next to the corrected reading regions](docs/corrected_regions.png)
+![Photos of the monitor and thermometer next to the corrected reading regions](corrected_regions.png)
 *Raw photos and what the pipeline cuts out of them. The angled monitor shots come out as flat, square LCDs, and the thermometer is turned upright.*
 
 ## Results
